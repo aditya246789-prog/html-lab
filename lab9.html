@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>CSS Positioning and Float</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f1f5f9;
+        }
+
+        /* Fixed navigation bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Main content */
+        main {
+            padding: 80px 25px 40px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        .box {
+            width: 180px;
+            height: 100px;
+            padding: 15px;
+            border: 2px solid #1e3a8a;
+            text-align: center;
+            background-color: #dbeafe;
+            margin: 20px;
+        }
+
+        /* Static positioning */
+        .static-box {
+            position: static;
+            background-color: #bfdbfe;
+        }
+
+        /* Relative positioning */
+        .relative-box {
+            position: relative;
+            left: 40px;
+            background-color: #bbf7d0;
+        }
+
+        /* Absolute positioning */
+        .parent {
+            position: relative;
+            height: 180px;
+            border: 2px dashed gray;
+            margin: 20px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #fde68a;
+        }
+
+        /* Sticky positioning */
+        .sticky-box {
+            position: sticky;
+            top: 60px;
+            background-color: #fbcfe8;
+            width: auto;
+            margin: 20px 0;
+            z-index: 10;
+        }
+
+        /* Float boxes */
+        .float-container {
+            overflow: auto;
+            background-color: #e2e8f0;
+            border: 2px solid #64748b;
+            padding: 10px;
+        }
+
+        .float-box {
+            float: left;
+            width: 30%;
+            height: 120px;
+            margin: 1.5%;
+            background-color: #c7d2fe;
+            border: 2px solid #4338ca;
+            text-align: center;
+            padding-top: 30px;
+            box-sizing: border-box;
+        }
+
+        /* Fixed element */
+        .fixed-box {
+            position: fixed;
+            bottom: 60px;
+            right: 20px;
+            background-color: #fecaca;
+            border: 2px solid red;
+            padding: 15px;
+            z-index: 100;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        /* Space for fixed footer */
+        .footer-space {
+            height: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#positioning">Positioning</a>
+        <a href="#float">Float</a>
+    </nav>
+
+    <main>
+
+        <h1>CSS Positioning and Float Demonstration</h1>
+
+        <!-- Positioning Section -->
+        <section class="section" id="positioning">
+
+            <h2>CSS Positioning Types</h2>
+
+            <h3>1. Static Position</h3>
+            <div class="box static-box">
+                Static Box
+            </div>
+
+            <h3>2. Relative Position</h3>
+            <div class="box relative-box">
+                Relative Box
+            </div>
+
+            <h3>3. Absolute Position</h3>
+            <div class="parent">
+                Parent Container
+                <div class="box absolute-box">
+                    Absolute Box
+                </div>
+            </div>
+
+            <h3>4. Sticky Position</h3>
+            <div class="box sticky-box">
+                Sticky Box (Scroll to see effect)
+            </div>
+
+            <h3>5. Fixed Position</h3>
+            <p>
+                The pink box at the bottom-right corner remains
+                fixed on the screen even when scrolling.
+            </p>
+
+        </section>
+
+        <!-- Float Section -->
+        <section class="section" id="float">
+
+            <h2>CSS Float Property</h2>
+
+            <p>Three boxes arranged side by side using float: left.</p>
+
+            <div class="float-container">
+
+                <div class="float-box">Box 1</div>
+                <div class="float-box">Box 2</div>
+                <div class="float-box">Box 3</div>
+
+            </div>
+
+        </section>
+
+        <div class="footer-space"></div>
+
+    </main>
+
+    <!-- Fixed Box -->
+    <div class="fixed-box">
+        Fixed Element
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        CSS Positioning & Float Assignment
+    </footer>
+
+</body>
+</html>
